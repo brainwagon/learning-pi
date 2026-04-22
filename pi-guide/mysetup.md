@@ -40,6 +40,12 @@ Personal configuration for my pi coding agent installation.
 | `gemma4:e4b` | 131072 | text, image | Yes |
 | `minimax-m2.7:cloud` | 196608 | text | Yes |
 
+## Extensions
+
+### exit
+
+Custom extension at `~/.pi/agent/extensions/exit.ts` that maps `/exit` to actually exit pi (since the default `/exit` doesn't work).
+
 ## Skills
 
 ### karpathy-llm-wiki
