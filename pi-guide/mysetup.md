@@ -1,0 +1,47 @@
+# My Setup
+
+Personal configuration for my pi coding agent installation.
+
+## Settings
+
+```json
+{
+  "defaultModel": "minimax-m2.7:cloud",
+  "defaultProvider": "ollama",
+  "defaultThinkingLevel": "off",
+  "theme": "dark"
+}
+```
+
+## Installed Packages
+
+| Package | Version | Purpose |
+|---------|---------|---------|
+| `@ollama/pi-web-search` | 0.0.5 | Web search capability |
+| `@plannotator/pi-extension` | 0.19.0 | Plannotator integration |
+
+## Providers
+
+### Ollama (Primary)
+
+```json
+{
+  "api": "openai-completions",
+  "apiKey": "ollama",
+  "baseUrl": "http://0.0.0.0:11434/v1"
+}
+```
+
+**Models configured:**
+
+| Model | Context | Input | Reasoning |
+|-------|---------|-------|-----------|
+| `kimi-k2.5:cloud` | 262144 | text, image | Yes |
+| `gemma4:e4b` | 131072 | text, image | Yes |
+| `minimax-m2.7:cloud` | 196608 | text | Yes |
+
+## Skills
+
+### karpathy-llm-wiki
+
+Personal knowledge base skill for building and maintaining an LLM-powered wiki with `raw/` (source material) and `wiki/` (compiled articles) directories.
