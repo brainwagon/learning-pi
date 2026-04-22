@@ -46,6 +46,36 @@ Personal configuration for my pi coding agent installation.
 
 Custom extension at `~/.pi/agent/extensions/exit.ts` that maps `/exit` to actually exit pi (since the default `/exit` doesn't work).
 
+```typescript
+/**
+ * Exit Command Extension - handles /exit command
+ * 
+ * Start pi with this extension:
+ *   pi -e ~/.pi/agent/extensions/exit.ts
+ * 
+ * Or place in ~/.pi/agent/extensions/ for auto-discovery.
+ */
+import type { ExtensionAPI } from "@mariozechner/pi-coding-agent";
+
+export default function (pi: ExtensionAPI) {
+	pi.on("input", async (event, ctx) => {
+		// Skip extension-injected messages
+		if (event.source === "extension") {
+			return { action: "continue" };
+		}
+
+		// Handle /exit command
+		if (event.text === "/exit") {
+			ctx.ui.notify("Goodbye!", "info");
+			ctx.shutdown();
+			return { action: "handled" };
+		}
+
+		return { action: "continue" };
+	});
+}
+```
+
 ## Skills
 
 ### karpathy-llm-wiki
